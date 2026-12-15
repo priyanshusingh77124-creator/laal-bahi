@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* Laal Bahi design tokens: see CLAUDE.md for roles and contrast rules */
+@theme inline {
+  --color-cloth: #a11a2f;
+  --color-cloth-dark: #7a1022;
+  --color-copy: #f8e4e7;
+  --color-sheet: #ffffff;
+  --color-ink: #2a1015;
+  --color-faded: #6b4a50;
+  --color-rule: #e3c3c8;
+  --color-edge: #9a6a73;
+  --color-slip: #f9e59a;
+  --color-paid: #17653f;
+  --color-paid-tint: #cde8d8;
+
+  --font-sans: var(--font-anek), system-ui, sans-serif;
+  --ease-press: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-copy);
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-cloth);
+  outline-offset: 3px;
+}
+.bg-cloth :focus-visible,
+.bg-cloth-dark :focus-visible {
+  outline-color: #fff;
+}
+
+@layer components {
+  .wide { font-stretch: 112%; }
+  .narrow { font-stretch: 82%; }
+
+  .btn {
+    display: inline-flex;
+    min-height: 2.875rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    padding: 0.4rem 1.1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 160ms var(--ease-press), transform 160ms var(--ease-press);
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-main { background: var(--color-cloth); color: #fff; }
+  .btn-main:hover { background: var(--color-cloth-dark); }
+  .btn-line { border: 1.5px solid var(--color-edge); background: #fff; color: var(--color-ink); }
+  .btn-line:hover { background: var(--color-copy); }
+
+  .field {
+    width: 100%;
+    min-height: 2.875rem;
+    border: 1.5px solid var(--color-edge);
+    border-radius: 4px;
+    background: #fff;
+    padding: 0.5rem 0.75rem;
+  }
+  .field[aria-invalid="true"] { border-color: var(--color-cloth); border-width: 2.5px; }
+
+  .text-link {
+    color: var(--color-cloth);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .text-link:hover { color: var(--color-cloth-dark); text-decoration-thickness: 2px; }
+}
+
+/* The white running stitch that holds a bahi's cloth cover together */
+.stitch {
+  height: 2px;
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.75) 0 14px, transparent 14px 22px);
+}
+
+/* Bill book: the sheet on top, pink and yellow copies just showing below */
+.bill-set {
+  border: 1px solid var(--color-edge);
+  box-shadow:
+    5px 5px 0 -1px #f3c9d0, 5px 5px 0 0 var(--color-edge),
+    10px 10px 0 -1px var(--color-slip), 10px 10px 0 0 var(--color-edge);
+}
+
+/* Perforation between a stub and its bill */
+.perforated { border-right: 3px dotted var(--color-edge); }
+
+.stamp {
+  border: 4px double currentColor;
+  border-radius: 8px;
+  mix-blend-mode: multiply;
+  transform: rotate(-9deg);
+}
+.stamp-press { animation: stamp-press 260ms var(--ease-press); }
+@keyframes stamp-press {
+  from { transform: rotate(-4deg) scale(1.9); opacity: 0; }
+}
+
+dialog::backdrop { background: rgb(42 16 21 / 0.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .btn:active { transform: none; }
+  .stamp-press { animation: none; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  .bill-set { border: 0; box-shadow: none; }
+  tr, .keep { break-inside: avoid; }
+}
