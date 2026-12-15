@@ -1,6 +1,6 @@
 # Laal Bahi: GST invoices without the evening paperwork
 
-**This is a demo project.** Laal Bahi, the shop Mithu & Daughters and all its customers are made up.
+**This is a demo project.** Laal Bahi, the shop Mithu & Daughters and all its customers are made up. Try it at [laal-bahi.vercel.app](https://laal-bahi.vercel.app).
 
 ## The problem
 

@@ -2,6 +2,8 @@
 
 GST invoices and payment reminders for small shops. A portfolio demo by [HeadScratch](https://headscratch.vercel.app). The shop and its customers are made up.
 
+**Live:** https://laal-bahi.vercel.app
+
 - Makes a GST invoice and works out CGST and SGST, UTGST or IGST from the two states
 - Shows what is owed and what is late, and writes a WhatsApp reminder in English or Hindi
 - Prints or saves each invoice as a PDF, with a UPI QR code if the shop adds a UPI ID
@@ -16,6 +18,10 @@ npm run dev
 ```
 
 `npm test` checks the tax, numbering, date and export logic. `npm run lint` and `npm run build` check the rest.
+
+## Deploy
+
+`npx vercel deploy --prod`. The Vercel project is not connected to GitHub, so pushes do not deploy by themselves.
 
 ## Change it
 
