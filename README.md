@@ -10,6 +10,8 @@ GST invoices and payment reminders for small shops. A portfolio demo by [HeadScr
 - Adds up each month's GST and exports it for Excel
 - Saves everything in the visitor's browser. Nothing is sent to a server.
 
+Opening it with `?plain` hides the link to the portfolio, for freelance sites that don't allow contact links.
+
 ## Run it
 
 ```
