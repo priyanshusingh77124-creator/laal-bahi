@@ -1,6 +1,6 @@
 # Laal Bahi
 
-GST invoices and payment reminders for small shops. A portfolio demo by [HeadScratch](https://headscratch.vercel.app). The shop and its customers are made up.
+GST invoices and payment reminders for small shops. A portfolio demo by [HeadScratch](https://headscratch.in). The shop and its customers are made up.
 
 **Live:** https://laal-bahi.vercel.app
 

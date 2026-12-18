@@ -23,7 +23,7 @@ export const app = {
   demo: {
     text: "This is a demo. The shop and its customers are made up, and anything you type stays in this browser.",
     link: "Want one for your business?",
-    href: "https://headscratch.vercel.app/#contact",
+    href: "https://headscratch.in/#contact",
   },
   loading: "Opening the book…",
   saveFailed: "This browser isn’t letting the app save. Your changes will be lost when you close the page.",
