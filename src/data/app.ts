@@ -14,6 +14,17 @@ export const app = {
     "Make a GST invoice on your phone, see who hasn’t paid and send a reminder on WhatsApp. A demo by HeadScratch.",
   skipLink: "Skip to content",
   newTab: "(opens in a new tab)",
+  /** Personal previews for cold messages: ?for=Business+Name&city=City. See PreviewFor. */
+  preview: {
+    names: ["Mithu & Daughters"],
+    madeFor: "Preview made for {name}.",
+    note: "The shop and its customers are made up. Yours would make invoices with your own GST details.",
+    cta: "Make it mine",
+    dismiss: "Close the preview bar",
+    whatsapp: "919555895510",
+    message: "Hi Priyanshu! I saw the GST invoice preview you made for {name}. I’d like to talk about one like it.",
+    newTab: "(opens in a new tab)",
+  },
   nav: [
     { label: "Invoices", href: "/" },
     { label: "Monthly GST", href: "/month" },
